@@ -4,6 +4,8 @@ import { MAP_CONFIG } from '../../../config/map.config';
 
 import 'leaflet/dist/leaflet.css';
 import styles from './MapView.module.css';
+import MapDrawing from './MapDrawing';
+import PolygonLayer from './PolygonLayer';
 
 const MapView = () => {
 
@@ -20,6 +22,10 @@ const MapView = () => {
         attribution={MAP_CONFIG.attribution}
         language={MAP_CONFIG.language}
       />
+
+      <MapDrawing />
+
+      <PolygonLayer />
     </MapContainer>
   );
 }
