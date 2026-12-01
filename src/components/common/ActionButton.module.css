@@ -42,3 +42,11 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.secondary {
+  background-color: #64748b;
+}
+
+.secondary:hover {
+  background-color: #475569;
+}

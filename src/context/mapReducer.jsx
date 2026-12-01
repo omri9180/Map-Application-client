@@ -77,6 +77,41 @@ export function mapReducer(state, action) {
         selectedItem: action.payload,
       };
 
+    case MAP_ACTIONS.SAVE_DRAFT_POLYGON:
+      if (!state.draftPolygon) {
+        return state;
+      }
+
+      return {
+        ...state,
+        polygons: [...state.polygons, state.draftPolygon],
+        draftPolygon: null,
+        mode: MAP_MODES.IDLE,
+      };
+
+    case MAP_ACTIONS.DELETE_POLYGON:
+      return {
+        ...state,
+        polygons: state.polygons.filter(
+          (polygon) => polygon.id !== action.payload
+        ),
+        selectedItem: null,
+      };
+
+    case MAP_ACTIONS.DELETE_ALL_POLYGONS:
+      return {
+        ...state,
+        polygons: [],
+        selectedItem: null,
+      };
+
+    case MAP_ACTIONS.CANCEL_DRAWING:
+      return {
+        ...state,
+        mode: MAP_MODES.IDLE,
+        draftPolygon: null,
+      };
+
     default:
       return state;
   }
