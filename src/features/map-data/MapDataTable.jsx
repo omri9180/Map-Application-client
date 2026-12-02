@@ -1,8 +1,34 @@
 
+import {useMemo} from 'react';
+
 import Panel from '../../components/common/Panel';
+import useMapContext from '../../hooks/useMapContext';
 import styles from './MapDataTable.module.css';
 
-const MapDataTable = ({data =[]}) => {
+import {MAP_ACTIONS, MAP_MODES} from '../../config/map.constants';
+import {polygonsToTabledRows} from './utils/mapData.utils';
+
+
+const MapDataTable = () => {
+
+    const {state, dispatch} = useMapContext();
+    const {polygons, selectedItem, mode} = state;
+
+    const rows = useMemo(() => {
+        return polygonsToTabledRows(polygons);
+    }, [polygons]);
+
+    const handleSelectRow = (row) => {
+        if (mode !== MAP_MODES.IDLE) return;
+
+        dispatch({
+            type: MAP_ACTIONS.SET_SELECTED_ITEM,
+            payload: {
+                id: row.entityId,
+                type: row.type,
+            },
+        });
+    }
 
     return (
         <Panel title="Map Data">
@@ -16,19 +42,29 @@ const MapDataTable = ({data =[]}) => {
                         </tr>
                     </thead>
                         <tbody>
-                            { data.length === 0 ? (
+                            { rows.length === 0 ? (
                                 <tr>
                                     <td colSpan="3">No data available</td>
                                 </tr>
                             ) : (
-                                data.map((item, index) => (
-                                    <tr key={index}>
-                                        <td>{item.name}</td>
-                                        <td>{item.lat.toFixed(6)}</td>
-                                        <td>{item.lng.toFixed(6)}</td>
-                                    </tr>
-                                ))
-                            )}
+                                rows.map((row) => {
+                                    const isSelected = selectedItem?.id === row.entityId && selectedItem?.type === row.type;
+
+                                    return (
+                                        <tr
+                                            key={row.id}
+                                            className={`${styles.dataRow} ${
+                                            isSelected ? styles.selected : ''
+                                            }`}
+                                            onClick={() => handleSelectRow(row)}
+                                        >
+                                            <td>{row.name}</td>
+                                            <td>{row.lat.toFixed(6)}</td>
+                                            <td>{row.lon.toFixed(6)}</td>
+                                        </tr>
+                                        );
+                                    })
+                                    )}
                         </tbody>
                 </table>
             </div>               

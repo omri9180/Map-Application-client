@@ -6,6 +6,8 @@ export const MAP_MODES = {
 
 export const OBJECT_TYPES = {
   MARKER: 'marker',
+  TARGET: 'target',
+  POINT: 'point',
   JEEP: 'jeep',
 };
 

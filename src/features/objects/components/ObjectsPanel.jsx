@@ -1,34 +1,84 @@
-import { useState } from 'react';
-import { Plus, Save, Trash2 } from 'lucide-react';
+import { Plus, Save, Trash2, X } from 'lucide-react';
 
 import Panel from '../../../components/common/Panel';
 import ActionButton from '../../../components/common/ActionButton';
 
+import useMapContext from '../../../hooks/useMapContext';
+
+import {
+  MAP_MODES,
+  MAP_ACTIONS,
+  OBJECT_TYPES,
+} from '../../../config/map.constants';
+
 import styles from './ObjectsPanel.module.css';
+import panelStyles from '../../../components/common/Panel.module.css';
 
-const ObjectPanel = () => {
-    const [objectType, setObjectType] = useState('marker');
+export default function ObjectsPanel() {
+  const { state, dispatch } = useMapContext();
 
-    return (
-        <Panel title="Objects">
-            <div className={styles.container}>
-                <div className={styles.field}>
-                    <label htmlFor="objectType">Object Type:</label>
-                    <select id="objectType" value={objectType} onChange={(e) => setObjectType(e.target.value)}>
-                        <option value="marker">Marker</option>
-                        <option value="line">Line</option>
-                        <option value="polygon">Polygon</option>
-                        <option value="circle">Circle</option>
-                        <option value="jeep">Jeep</option>
-                    </select>
-                </div>
-                <div className={styles.actions}>
-                    <ActionButton icon={Plus} label="Add" onClick={() => console.log(`Add ${objectType}`)} />
-                    <ActionButton icon={Save} variant='success' label="Save" onClick={() => console.log(`Save ${objectType}`)} />
-                    <ActionButton icon={Trash2} variant='destructive' label="Delete" onClick={() => console.log(`Delete ${objectType}`)} />
-                </div>
-            </div>
-        </Panel>
-    )
+  const isAdding = state.mode === MAP_MODES.ADD_OBJECT;
+
+  const isIdle = state.mode === MAP_MODES.IDLE;
+
+  const hasDrafts = state.draftObjects.length > 0;
+
+  const handleTypeChange = (event) => {
+    dispatch({
+      type: MAP_ACTIONS.SET_OBJECT_TYPE,
+      payload: event.target.value,
+    });
+  }
+
+  const handleAdd = () => {
+    dispatch({
+      type: MAP_ACTIONS.SET_MODE,
+      payload: MAP_MODES.ADD_OBJECT,
+    });
+  }
+
+  const handleFinish = () => {
+    dispatch({
+      type: MAP_ACTIONS.SET_MODE,
+      payload: MAP_MODES.IDLE,
+    });
+  }
+
+  const handleCancel = () => {
+    dispatch({
+      type: MAP_ACTIONS.CLEAR_DRAFT_OBJECTS,
+    });
+
+    dispatch({
+      type: MAP_ACTIONS.SET_MODE,
+      payload: MAP_MODES.IDLE,
+    });
+  }
+
+  return (
+    <Panel title="Objects">
+      <select className={styles.select} value={state.objectType} onChange={handleTypeChange} disabled={!isIdle && !isAdding}>
+        <option value={OBJECT_TYPES.MARKER}>Marker</option>
+        <option value={OBJECT_TYPES.JEEP}>Jeep</option>
+      </select>
+
+      <div className={panelStyles.actions}>
+        <ActionButton icon={Plus} onClick={handleAdd} disabled={!isIdle}>Add</ActionButton>
+
+        <ActionButton icon={Save} variant="success" disabled>Save</ActionButton>
+
+        <ActionButton icon={Trash2} variant="danger" disabled>Delete</ActionButton>
+      </div>
+
+      <div className={panelStyles.secondaryActions}>
+        <ActionButton variant="secondary" onClick={handleFinish} disabled={!isAdding}>Finish</ActionButton>
+
+        <ActionButton icon={X} variant="secondary" onClick={handleCancel} disabled={!isAdding && !(isIdle && hasDrafts)}>Cancel</ActionButton>
+      </div>
+
+      {isAdding && (<p>Click on the map to place objects.</p>)}
+
+      {hasDrafts && (<p>Pending objects: {state.draftObjects.length}</p>)}
+    </Panel>
+  );
 }
-export default ObjectPanel

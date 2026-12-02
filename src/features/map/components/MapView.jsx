@@ -7,6 +7,9 @@ import styles from './MapView.module.css';
 import MapDrawing from './MapDrawing';
 import PolygonLayer from './PolygonLayer';
 
+import MapObjectPlacement from './MapObjectPlacement';
+import ObjectLayer from './ObjectLayer';
+
 const MapView = () => {
 
  return (
@@ -26,6 +29,8 @@ const MapView = () => {
       <MapDrawing />
 
       <PolygonLayer />
+      <MapObjectPlacement />
+      <ObjectLayer />
     </MapContainer>
   );
 }
