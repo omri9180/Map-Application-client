@@ -21,3 +21,40 @@ export const jeepIcon = L.divIcon({
   iconAnchor: [18, 18],
   popupAnchor: [0, -18],
 });
+
+export const selectedMarkerIcon = L.divIcon({
+  className: 'selected-marker',
+  html: `
+    <div style="
+      width: 30px;
+      height: 30px;
+      background: #16a34a;
+      border: 3px solid white;
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px #16a34a;
+    "></div>
+  `,
+  iconSize: [30, 30],
+  iconAnchor: [15, 15],
+  tooltipAnchor: [0, -15],
+});
+
+export const selectedJeepIcon = L.divIcon({
+  className: 'selected-jeep-marker',
+  html: `
+    <div style="
+      width: 36px;
+      height: 36px;
+      background: #dcfce7;
+      border: 2px solid #16a34a;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      box-sizing: border-box;
+    ">🚙</div>
+  `,
+  iconSize: [36, 36],
+  iconAnchor: [18, 18],
+});

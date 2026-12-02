@@ -6,17 +6,18 @@ import useMapContext from '../../hooks/useMapContext';
 import styles from './MapDataTable.module.css';
 
 import {MAP_ACTIONS, MAP_MODES} from '../../config/map.constants';
-import {polygonsToTabledRows} from './utils/mapData.utils';
+import {polygonsToTabledRows, objectsToTabledRows} from './utils/mapData.utils';
+
 
 
 const MapDataTable = () => {
 
     const {state, dispatch} = useMapContext();
-    const {polygons, selectedItem, mode} = state;
+    const {polygons, objects,selectedItem, mode} = state;
 
     const rows = useMemo(() => {
-        return polygonsToTabledRows(polygons);
-    }, [polygons]);
+        return [...polygonsToTabledRows(polygons), ...objectsToTabledRows(objects)];
+    }, [polygons, objects]);
 
     const handleSelectRow = (row) => {
         if (mode !== MAP_MODES.IDLE) return;

@@ -1,5 +1,5 @@
 
-export function polygonsToTabledRows(polygons){
+export const polygonsToTabledRows = (polygons) => {
     return polygons.flatMap((polygon,polygonIndex) => {
         const coordinates = polygon.geometry.coordinates[0];
 
@@ -12,4 +12,19 @@ export function polygonsToTabledRows(polygons){
             lon,
         }));
     })
+}
+
+export const objectsToTabledRows = (objects) => {
+    return objects.map((object) => {
+        const [lon, lat] = object.geometry.coordinates;
+
+        return {
+            id: `object-${object.id}`,
+            entuityId: object.id,
+            type: 'object',
+            name: object.type,
+            lat,
+            lon,
+        }
+    });
 }

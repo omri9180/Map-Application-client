@@ -30,7 +30,7 @@
   outline-offset: 1px;
 }
 
-.actions {
+.actions .secondaryActions {
   display: flex;
   gap: 8px;
 }

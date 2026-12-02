@@ -58,6 +58,25 @@ export function mapReducer(state, action) {
         ...state,
         draftObjects: [],
       };
+    
+    case MAP_ACTIONS.SAVE_DRAFT_OBJECTS:
+      if(state.draftObjects.length === 0) {
+        return state;
+      }
+      
+      return {
+        ...state,
+        objects: [...state.objects, ...state.draftObjects],
+        draftObjects: [],
+        mode: MAP_MODES.IDLE,
+      };
+
+    case MAP_ACTIONS.DELETE_OBJECT:
+      return {
+        ...state,
+        objects: state.objects.filter((obj) => obj.id !== action.payload),
+        selectedItem: null,
+      };
 
     case MAP_ACTIONS.SET_POLYGONS:
       return {

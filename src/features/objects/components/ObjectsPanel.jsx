@@ -23,6 +23,23 @@ export default function ObjectsPanel() {
 
   const hasDrafts = state.draftObjects.length > 0;
 
+  const hasSelectedObject = state.selectedItem?.type === 'object';
+
+  const handleSave = () => {
+    dispatch({
+      type: MAP_ACTIONS.SAVE_DRAFT_OBJECTS,
+    });
+  }
+
+  const handleDelete = () => {
+    if (!hasSelectedObject) return;
+
+    dispatch({
+      type: MAP_ACTIONS.DELETE_OBJECT,
+      payload: state.selectedItem.id,
+    });
+  }
+
   const handleTypeChange = (event) => {
     dispatch({
       type: MAP_ACTIONS.SET_OBJECT_TYPE,
@@ -65,9 +82,9 @@ export default function ObjectsPanel() {
       <div className={panelStyles.actions}>
         <ActionButton icon={Plus} onClick={handleAdd} disabled={!isIdle}>Add</ActionButton>
 
-        <ActionButton icon={Save} variant="success" disabled>Save</ActionButton>
+        <ActionButton icon={Save} variant="success" onClick={handleSave} disabled={!hasDrafts}>Save</ActionButton>
 
-        <ActionButton icon={Trash2} variant="danger" disabled>Delete</ActionButton>
+        <ActionButton icon={Trash2} variant="danger" onClick={handleDelete} disabled={!hasSelectedObject}>Delete</ActionButton>
       </div>
 
       <div className={panelStyles.secondaryActions}>
