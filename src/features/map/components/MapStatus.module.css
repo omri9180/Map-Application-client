@@ -1,0 +1,31 @@
+.status {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  width: max-content;
+  max-width: 75%;
+  padding: 10px 16px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  background: white;
+  color: #334155;
+
+  font-size: 13px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  pointer-events: none;
+}
+
+.status svg {
+  flex-shrink: 0;
+  color: #2563eb;
+}

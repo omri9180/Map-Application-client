@@ -1,0 +1,65 @@
+.notification {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 2000;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  min-width: 280px;
+  max-width: min(420px, calc(100vw - 48px));
+
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 8px;
+
+  background: white;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  animation: slideIn 0.2s ease-out;
+}
+
+.success {
+  border-color: #86efac;
+  color: #15803d;
+}
+
+.error {
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.content span {
+  font-size: 13px;
+  color: #475569;
+}
+
+.closeButton {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

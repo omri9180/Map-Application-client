@@ -4,7 +4,7 @@ import useMapContext from '../../../hooks/useMapContext';
 import { MAP_ACTIONS, MAP_MODES } from '../../../config/map.constants';
 import { geoJsonToLeaflet } from './utils/coordinates';
 
-export default function PolygonLayer() {
+const PolygonLayer = () => {
   const { state, dispatch } = useMapContext();
 
   const { polygons, draftPolygon, selectedItem, mode } = state;
@@ -42,3 +42,5 @@ export default function PolygonLayer() {
     </>
   );
 }
+
+export default PolygonLayer

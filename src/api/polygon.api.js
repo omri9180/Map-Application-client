@@ -27,12 +27,12 @@ export const createPolygon = async (polygon) =>{
 
 export const deletePolygon = async (id) =>{
 
-    await apiService.delete(`/polygon/${id}`)
+    await apiService.delete(`/polygons/${id}`)
     
 }
 
 export const deleteAllPolygons = async ()=>{
-    const response = await apiService.delete('/polygon');
+    const response = await apiService.delete('/polygons');
 
     return response.data;
 }

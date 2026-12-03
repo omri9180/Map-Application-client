@@ -15,7 +15,7 @@ import styles from './PolygonPanel.module.css'
  const PolygonPanel = () => {
   const { state, dispatch } = useMapContext();
 
-  const {savePolygon} = useMapActions();
+  const {savePolygon, removePolygon, removeAllPolygons} = useMapActions();
 
   const isDrawing = state.mode === MAP_MODES.DRAW_POLYGON;
   const isIdle = state.mode === MAP_MODES.IDLE;
@@ -32,27 +32,14 @@ import styles from './PolygonPanel.module.css'
     });
   }
 
-  function handleSave() {
-    dispatch({
-      type: MAP_ACTIONS.SAVE_DRAFT_POLYGON,
-    });
-  }
+  const handleDeleteAll = () => {
+      const confirmed = window.confirm(
+        'Are you sure you want to delete all polygons?'
+      );
 
-  function handleDelete() {
-    if (!hasSelectedPolygon) return;
-
-    dispatch({
-      type: MAP_ACTIONS.DELETE_POLYGON,
-      payload: state.selectedItem.id,
-    });
-  }
-
-  function handleDeleteAll() {
-    if (!window.confirm('Delete all polygons?')) return;
-
-    dispatch({
-      type: MAP_ACTIONS.DELETE_ALL_POLYGONS,
-    });
+      if (confirmed) {
+        removeAllPolygons();
+      }
   }
 
   function handleCancel() {
@@ -72,13 +59,13 @@ import styles from './PolygonPanel.module.css'
           Save
         </ActionButton>
 
-        <ActionButton icon={Trash2} variant="danger" onClick={handleDelete}  disabled={!hasSelectedPolygon || !isIdle}>
+        <ActionButton icon={Trash2} variant="danger" onClick={removePolygon}  disabled={!hasSelectedPolygon || !isIdle || state.isLoading}>
           Delete
         </ActionButton>
       </div>
 
       <div className={styles.actions}>
-        <ActionButton icon={Trash2} variant="danger" onClick={handleDeleteAll} disabled={!hasPolygons || !isIdle}>
+        <ActionButton icon={Trash2} variant="danger" onClick={handleDeleteAll} disabled={!hasPolygons || !isIdle || state.isLoading}>
           Delete All
         </ActionButton>
 

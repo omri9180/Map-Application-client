@@ -8,7 +8,7 @@ const MapObjectPlacement = () => {
 
     useMapEvents({
         click(e) {
-            if(state.mode !== MAP_MODES.ADD_OBJECT) return;
+            if(state.mode !== MAP_MODES.ADD_OBJECT || state.isLoading) return;
 
             const {lat, lng} = e.latlng;
             const newObject = {

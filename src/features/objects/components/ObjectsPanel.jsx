@@ -13,12 +13,11 @@ import {
 } from '../../../config/map.constants';
 
 import styles from './ObjectsPanel.module.css';
-import panelStyles from '../../../components/common/Panel.module.css';
 
-export default function ObjectsPanel() {
+const ObjectsPanel = () => {
   const { state, dispatch } = useMapContext();
 
-  const { saveObjects} = useMapActions();
+  const { saveObjects, removeObjects} = useMapActions();
 
   const isAdding = state.mode === MAP_MODES.ADD_OBJECT;
 
@@ -27,21 +26,6 @@ export default function ObjectsPanel() {
   const hasDrafts = state.draftObjects.length > 0;
 
   const hasSelectedObject = state.selectedItem?.type === 'object';
-
-  const handleSave = () => {
-    dispatch({
-      type: MAP_ACTIONS.SAVE_DRAFT_OBJECTS,
-    });
-  }
-
-  const handleDelete = () => {
-    if (!hasSelectedObject) return;
-
-    dispatch({
-      type: MAP_ACTIONS.DELETE_OBJECT,
-      payload: state.selectedItem.id,
-    });
-  }
 
   const handleTypeChange = (event) => {
     dispatch({
@@ -80,6 +64,8 @@ export default function ObjectsPanel() {
       <select className={styles.select} value={state.objectType} onChange={handleTypeChange} disabled={!isIdle && !isAdding}>
         <option value={OBJECT_TYPES.MARKER}>Marker</option>
         <option value={OBJECT_TYPES.JEEP}>Jeep</option>
+        <option value={OBJECT_TYPES.PEOPLE}>Group of People</option>
+        <option value={OBJECT_TYPES.CAMP}>Military Camp</option>
       </select>
 
       <div className={styles.actions}>
@@ -87,7 +73,7 @@ export default function ObjectsPanel() {
 
         <ActionButton icon={Save} variant="success" onClick={saveObjects} disabled={!hasDrafts}>Save</ActionButton>
 
-        <ActionButton icon={Trash2} variant="danger" onClick={handleDelete} disabled={!hasSelectedObject}>Delete</ActionButton>
+        <ActionButton icon={Trash2} variant="danger" onClick={removeObjects} disabled={!hasSelectedObject || !isIdle || state.isLoading}>Delete</ActionButton>
       </div>
 
       <div className={styles.secondaryActions}>
@@ -104,3 +90,5 @@ export default function ObjectsPanel() {
     </Panel>
   );
 }
+
+export default ObjectsPanel

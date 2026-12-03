@@ -25,6 +25,6 @@ export const createObjects = async (objects)=>{
     }
 
 export const deleteObject = async (id) =>{
-    await apiService.delete(`/object/${id}`)
+    await apiService.delete(`/objects/${id}`)
 }
 

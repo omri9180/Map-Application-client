@@ -4,9 +4,9 @@ import useMapContext from '../../../hooks/useMapContext';
 
 import {OBJECT_TYPES, MAP_ACTIONS, MAP_MODES,} from '../../../config/map.constants';
 
-import {defaultMarkerIcon, jeepIcon, selectedMarkerIcon, selectedJeepIcon,} from '../../objects/utils/objectIcons';
+import {defaultMarkerIcon, jeepIcon, peopleIcon, campIcon} from '../../objects/utils/objectIcons';
 
-export default function ObjectLayer() {
+const ObjectLayer = () => {
   const { state, dispatch } = useMapContext();
 
   const {
@@ -27,18 +27,21 @@ export default function ObjectLayer() {
       },
     });
   }
+    const getIcon = (object) => {
+      switch (object.type) {
+        case OBJECT_TYPES.JEEP:
+          return jeepIcon;
 
-  const getIcon = (object, isSelected) => {
-    if (object.type === OBJECT_TYPES.JEEP) {
-      return isSelected
-        ? selectedJeepIcon
-        : jeepIcon;
-    }
+        case OBJECT_TYPES.PEOPLE:
+          return peopleIcon;
 
-    return isSelected
-      ? selectedMarkerIcon
-      : defaultMarkerIcon;
-  }
+        case OBJECT_TYPES.CAMP:
+          return campIcon;
+
+        default:
+          return defaultMarkerIcon;
+      }
+    };
 
   const renderObject = (object, isDraft) => {
     const [lon, lat] = object.geometry.coordinates;
@@ -52,8 +55,8 @@ export default function ObjectLayer() {
       <Marker
         key={object.id}
         position={[lat, lon]}
-        icon={getIcon(object, isSelected)}
-        opacity={isDraft ? 0.6 : 1}
+        icon={getIcon(object)}
+        opacity={isDraft ? 0.6 : isSelected ? 0.75 : 1}
         zIndexOffset={isSelected ? 1000 : 0}
         eventHandlers={{
           click: () => {
@@ -83,3 +86,5 @@ export default function ObjectLayer() {
     </>
   );
 }
+
+export default ObjectLayer

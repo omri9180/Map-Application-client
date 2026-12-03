@@ -1,3 +1,9 @@
+const OBJECT_NAMES = {
+    marker: 'Marker',
+    jeep: 'Jeep',
+    people: 'Group of People',
+    camp: 'Military Camp',
+    };
 
 export const polygonsToTabledRows = (polygons) => {
     return polygons.flatMap((polygon,polygonIndex) => {
@@ -22,7 +28,7 @@ export const objectsToTabledRows = (objects) => {
             id: `object-${object.id}`,
             entuityId: object.id,
             type: 'object',
-            name: object.type,
+            name: OBJECT_NAMES[object.type] ?? object.name,
             lat,
             lon,
         }

@@ -126,7 +126,7 @@ export function mapReducer(state, action) {
       return {
         ...state,
         polygons: [],
-        selectedItem: null,
+        selectedItem: state.selectedItem?.type === 'polygon' ? null : state.selectedItem,
       };
 
     case MAP_ACTIONS.CANCEL_DRAWING:
@@ -135,6 +135,17 @@ export function mapReducer(state, action) {
         mode: MAP_MODES.IDLE,
         draftPolygon: null,
       };
+
+    case MAP_ACTIONS.SET_NOTIFICATION:
+      return{
+        ...state,
+        notification: action.payload,
+      }
+    case MAP_ACTIONS.CLEAR_NOTIFICATION:
+      return{
+        ...state,
+        notification: null,
+      }   
 
     default:
       return state;
