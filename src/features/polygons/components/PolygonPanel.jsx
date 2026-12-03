@@ -3,16 +3,19 @@ import { Plus, Save, Trash2, X } from 'lucide-react';
 import Panel from '../../../components/common/Panel';
 import ActionButton from '../../../components/common/ActionButton';
 import useMapContext from '../../../hooks/useMapContext';
+import useMapActions from '../../../hooks/useMapActions';
+
 
 import {
   MAP_MODES,
   MAP_ACTIONS,
 } from '../../../config/map.constants';
 
-import styles from '../../../components/common/Panel.module.css';
-
-export default function PolygonPanel() {
+import styles from './PolygonPanel.module.css'
+ const PolygonPanel = () => {
   const { state, dispatch } = useMapContext();
+
+  const {savePolygon} = useMapActions();
 
   const isDrawing = state.mode === MAP_MODES.DRAW_POLYGON;
   const isIdle = state.mode === MAP_MODES.IDLE;
@@ -61,49 +64,25 @@ export default function PolygonPanel() {
   return (
     <Panel title="Polygon">
       <div className={styles.actions}>
-        <ActionButton
-          icon={Plus}
-          onClick={handleAdd}
-          disabled={!isIdle || hasDraft}
-        >
+        <ActionButton icon={Plus} onClick={handleAdd} disabled={!isIdle || hasDraft}>
           Add
         </ActionButton>
 
-        <ActionButton
-          icon={Save}
-          variant="success"
-          onClick={handleSave}
-          disabled={!hasDraft || !isIdle}
-        >
+        <ActionButton icon={Save} variant="success" onClick={savePolygon} disabled={!hasDraft || !isIdle}>
           Save
         </ActionButton>
 
-        <ActionButton
-          icon={Trash2}
-          variant="danger"
-          onClick={handleDelete}
-          disabled={!hasSelectedPolygon || !isIdle}
-        >
+        <ActionButton icon={Trash2} variant="danger" onClick={handleDelete}  disabled={!hasSelectedPolygon || !isIdle}>
           Delete
         </ActionButton>
       </div>
 
-      <div className={styles.secondaryActions}>
-        <ActionButton
-          icon={Trash2}
-          variant="danger"
-          onClick={handleDeleteAll}
-          disabled={!hasPolygons || !isIdle}
-        >
+      <div className={styles.actions}>
+        <ActionButton icon={Trash2} variant="danger" onClick={handleDeleteAll} disabled={!hasPolygons || !isIdle}>
           Delete All
         </ActionButton>
 
-        <ActionButton
-          icon={X}
-          variant="secondary"
-          onClick={handleCancel}
-          disabled={!isDrawing && !hasDraft}
-        >
+        <ActionButton icon={X} variant="secondary" onClick={handleCancel} disabled={!isDrawing && !hasDraft}>
           Cancel
         </ActionButton>
       </div>
@@ -115,6 +94,11 @@ export default function PolygonPanel() {
       {hasDraft && (
         <p>Polygon is ready to save.</p>
       )}
+
+      {state.error && (<p style={{ color: 'red' }}>{state.error}</p>)}
     </Panel>
   );
 }
+
+
+export default PolygonPanel

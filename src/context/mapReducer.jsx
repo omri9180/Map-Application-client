@@ -5,6 +5,9 @@ import {
 } from '../config/map.constants';
 
 export const initialMapState = {
+  isLoading: false,
+  error: null,
+
   mode: MAP_MODES.IDLE,
   objectType: OBJECT_TYPES.MARKER,
 
@@ -19,6 +22,16 @@ export const initialMapState = {
 
 export function mapReducer(state, action) {
   switch (action.type) {
+    case MAP_ACTIONS.SET_LOADING:
+      return {
+        ...state,
+        isLoading: action.payload
+      };
+    case MAP_ACTIONS.SET_ERROR:
+      return{
+        ...state,
+        error: action.payload
+      }  
     case MAP_ACTIONS.SET_MODE:
       return {
         ...state,
@@ -60,13 +73,9 @@ export function mapReducer(state, action) {
       };
     
     case MAP_ACTIONS.SAVE_DRAFT_OBJECTS:
-      if(state.draftObjects.length === 0) {
-        return state;
-      }
-      
       return {
         ...state,
-        objects: [...state.objects, ...state.draftObjects],
+        objects: action.payload,
         draftObjects: [],
         mode: MAP_MODES.IDLE,
       };
@@ -97,13 +106,9 @@ export function mapReducer(state, action) {
       };
 
     case MAP_ACTIONS.SAVE_DRAFT_POLYGON:
-      if (!state.draftPolygon) {
-        return state;
-      }
-
       return {
         ...state,
-        polygons: [...state.polygons, state.draftPolygon],
+        polygons: action.payload,
         draftPolygon: null,
         mode: MAP_MODES.IDLE,
       };

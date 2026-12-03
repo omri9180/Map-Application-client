@@ -30,7 +30,16 @@
   outline-offset: 1px;
 }
 
-.actions .secondaryActions {
+.actions {
   display: flex;
   gap: 8px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+
+}
+
+.secondaryActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
 }

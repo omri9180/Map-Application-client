@@ -12,6 +12,9 @@ export const OBJECT_TYPES = {
 };
 
 export const MAP_ACTIONS = {
+  SET_LOADING: 'SET_LOADING',
+  SET_ERROR: 'SET_ERROR',
+
   SET_MODE: 'SET_MODE',
   SET_OBJECT_TYPE: 'SET_OBJECT_TYPE',
 

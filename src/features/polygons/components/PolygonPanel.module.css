@@ -1,5 +1,12 @@
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 5px;
+
+}
+
 .secondaryActions {
   display: flex;
   gap: 8px;
-  margin-top: 8px;
+  margin-top: 5px;
 }

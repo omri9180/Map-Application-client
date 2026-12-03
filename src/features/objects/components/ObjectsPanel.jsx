@@ -4,6 +4,7 @@ import Panel from '../../../components/common/Panel';
 import ActionButton from '../../../components/common/ActionButton';
 
 import useMapContext from '../../../hooks/useMapContext';
+import useMapActions from '../../../hooks/useMapActions';
 
 import {
   MAP_MODES,
@@ -16,6 +17,8 @@ import panelStyles from '../../../components/common/Panel.module.css';
 
 export default function ObjectsPanel() {
   const { state, dispatch } = useMapContext();
+
+  const { saveObjects} = useMapActions();
 
   const isAdding = state.mode === MAP_MODES.ADD_OBJECT;
 
@@ -79,15 +82,15 @@ export default function ObjectsPanel() {
         <option value={OBJECT_TYPES.JEEP}>Jeep</option>
       </select>
 
-      <div className={panelStyles.actions}>
+      <div className={styles.actions}>
         <ActionButton icon={Plus} onClick={handleAdd} disabled={!isIdle}>Add</ActionButton>
 
-        <ActionButton icon={Save} variant="success" onClick={handleSave} disabled={!hasDrafts}>Save</ActionButton>
+        <ActionButton icon={Save} variant="success" onClick={saveObjects} disabled={!hasDrafts}>Save</ActionButton>
 
         <ActionButton icon={Trash2} variant="danger" onClick={handleDelete} disabled={!hasSelectedObject}>Delete</ActionButton>
       </div>
 
-      <div className={panelStyles.secondaryActions}>
+      <div className={styles.secondaryActions}>
         <ActionButton variant="secondary" onClick={handleFinish} disabled={!isAdding}>Finish</ActionButton>
 
         <ActionButton icon={X} variant="secondary" onClick={handleCancel} disabled={!isAdding && !(isIdle && hasDrafts)}>Cancel</ActionButton>
@@ -96,6 +99,8 @@ export default function ObjectsPanel() {
       {isAdding && (<p>Click on the map to place objects.</p>)}
 
       {hasDrafts && (<p>Pending objects: {state.draftObjects.length}</p>)}
+
+      {state.error && (<p style={{ color: 'red' }}>{state.error}</p>)}
     </Panel>
   );
 }
