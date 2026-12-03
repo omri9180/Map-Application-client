@@ -6,11 +6,9 @@ export const MAP_MODES = {
 
 export const OBJECT_TYPES = {
   MARKER: 'marker',
-  TARGET: 'target',
-  POINT: 'point',
   JEEP: 'jeep',
-  PEOPLE: 'pepole',
-  CAMP: 'camp'
+  PEOPLE: 'people',
+  CAMP: 'camp',
 };
 
 export const MAP_ACTIONS = {
